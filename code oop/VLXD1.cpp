@@ -1,3 +1,4 @@
+1
 #include<iostream>
 using namespace std;
 class VLXD{
@@ -5,7 +6,7 @@ class VLXD{
 		string maVL,tenVL,xuatXu;
 		double gia,thanhTien;
 	public:
-	     VLXD(): maVL(""),tenVL(""),xuatXu("china"),gia(0),thanhTien(0){
+	     VLXD(): maVL(""),tenVL(""),xuatXu("china"),gia(0),thanhTien(0){  
 		 }	
 		 VLXD(string maVL,string tenVL,string xuatXu,double gia,double thanhTien):
 		 maVL(maVL),tenVL(tenVL),xuatXu(xuatXu),gia(gia),thanhTien(thanhTien){
@@ -36,19 +37,19 @@ class VLXD{
 		 }
 		void settenVL(string tenVL)
 		 {
-		 		this->tenVL=tenVL;
+		 	this->tenVL=tenVL;
 		 }
 		 void setxuatXu(string xuatXu )
 		 {
-		 		this->xuatXu=xuatXu;
+		 	this->xuatXu=xuatXu;
 		 }
 		 void setgia(double gia)
 		 {
-		 		this->gia=gia;
+		 	this->gia=gia;
 		 }
 		 void setthanhTien(double thanhTien)
 		 {
-		 		this->thanhTien=thanhTien;
+		 	this->thanhTien=thanhTien;
 		 }
 		 virtual void nhapVLXD()
 		 {
@@ -67,13 +68,14 @@ class VLXD{
 		 	cout<<"Gia: "<<gia<<endl;
 		 	cout<<"Thanh tien: "<<thanhTien<<endl;
 		 }
-		 VLXD operator+(VLXD &a)
+		 VLXD operator+(VLXD a)
 		 {
 		 	VLXD kq;
-		 	kq.thanhTien=this->thanhTien+a.thanhTien;
+		 	kq.thanhTien=thanhTien+a.thanhTien;
 		 	return 	kq;
 		 }
-		 ~VLXD();
+		 ~VLXD(){
+		 }
 };
 class GACH:public VLXD{
 	private:
@@ -84,14 +86,13 @@ class GACH:public VLXD{
 		 GACH(string maVL,string tenVL,string xuatXu,double gia,double thanhTien,double soLuong):
 		 VLXD(maVL,tenVL,xuatXu,gia,thanhTien),soLuong(soLuong){
 		 }
-		
 		 double getsoLuong()
 		 {
 		 	return  soLuong;
 		 }
 		 void getsoLuong(double soLuong)
 		 {
-		 		this->soLuong=soLuong;
+		 	this->soLuong=soLuong;
 		 }
 		 void nhapVLXD()
 		 {
@@ -104,7 +105,8 @@ class GACH:public VLXD{
 		 	VLXD::nhapVLXD();
 		 	cout<<"so luong: "<<soLuong<<endl;
 		 } 
-		 ~GACH();
+		 ~GACH(){
+		 }
 };
 class XIMANG:public VLXD{
 	private:
@@ -135,7 +137,8 @@ class XIMANG:public VLXD{
 		 	VLXD::nhapVLXD();
 		 	cout<<"Khoi luong: "<<KhoiLuong<<endl;
 		 }
-		 ~XIMANG();
+		 ~XIMANG(){
+		 }
 };
 int main()
 {
@@ -168,7 +171,7 @@ int main()
      VLXD sum ;
      for(int i=0;i<n;i++)
      {
-     	sum=sum+*ds[i];
+     	sum=sum+(*ds[i]);
 	 }
 	 cout<<"Tong gia tri don hang: "<<sum.getthanhTien();
 }
